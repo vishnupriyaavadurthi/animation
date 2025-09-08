@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bouncing Ball</title>
+  <style>
+    /* white background */
+    body {
+      margin: 0;
+      background: white;
+      overflow: hidden;
+    }
+
+    /* the red ball */
+    #ball {
+      width: 50px;
+      height: 50px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      margin-left: -25px; /* center horizontally */
+      top: 0px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ball"></div>
+
+  <script>
+    // variables
+    let ball = document.getElementById("ball");
+    let y = 0;
+    let speed = 2;
+    let gravity = 0.5;
+    let bounce = 0.7;
+    let velocity = 0;
+
+    function update() {
+      velocity += gravity; // fall down
+      y += velocity;
+
+      // ground hit
+      if (y > window.innerHeight - 50) {
+        y = window.innerHeight - 50;
+        velocity *= -bounce;
+      }
+
+      ball.style.top = y + "px";
+
+      requestAnimationFrame(update); // keep moving
+    }
+
+    update(); // start animation
+  </script>
+
+</body>
+</html>
+
